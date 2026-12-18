@@ -1,0 +1,23 @@
+name: SGBrake Cloud Firewall Security Gate
+description: "Audit AWS security groups, Terraform, and CloudFormation in CI for open firewall ports."
+branding: { icon: shield, color: red }
+inputs:
+  file:
+    description: Firewall configuration file to audit
+    required: true
+  fail-on:
+    description: Minimum blocking severity (critical, high, medium, low or none)
+    default: high
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.3.13
+    - shell: bash
+      env:
+        FIREWALL_FILE: ${{ inputs.file }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        # Bun 1.3 requires --config /dev/null as one argument; otherwise it runs /dev/null as a module.
+        bun --config=/dev/null --no-env-file "$GITHUB_ACTION_PATH/src/cli.ts" check --format github --fail-on "$FAIL_ON" -- "$FIREWALL_FILE"

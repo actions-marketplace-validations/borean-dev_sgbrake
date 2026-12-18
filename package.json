@@ -1,0 +1,18 @@
+{
+  "name": "sgbrake",
+  "version": "1.0.0",
+  "description": "Audit AWS security groups, Terraform, and CloudFormation in CI for open firewall ports.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://sgbrake.borean.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/borean-dev/sgbrake.git"
+  },
+  "bin": {
+    "sgbrake": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test"
+  }
+}
